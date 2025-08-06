@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plan Creation</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/runner-board.css" />
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2rem;
+    }
+    label {
+      display: block;
+      margin: 0.5rem 0 0.2rem;
+    }
+    select, input, textarea, button {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .form-section {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Create Training Plan</h1>
+
+  <div class="form-section">
+    <form id="plan-form">
+      <label for="runner">Select Runner:</label>
+      <select id="runner" required>
+        <option value="">-- Select Runner --</option>
+      </select>
+
+      <label for="coach">Select Coach:</label>
+      <select id="coach" required>
+        <option value="">-- Select Coach --</option>
+      </select>
+
+      <label for="week">Week:</label>
+      <input type="number" id="week" min="1" required />
+
+      <label for="day">Day:</label>
+      <input type="text" id="day" placeholder="e.g. Monday" required />
+
+      <label for="activity">Activity:</label>
+      <textarea id="activity" placeholder="e.g. 5km Easy Run" required></textarea>
+
+      <label for="notes">Notes (optional):</label>
+      <textarea id="notes" placeholder="Any extra notes..."></textarea>
+
+      <label for="status">Status:</label>
+      <select id="status">
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+        <option value="Missed">Missed</option>
+      </select>
+
+      <button type="submit">Submit Plan</button>
+    </form>
+
+    <div id="confirmation" style="color: green; display: none;">
+      Plan submitted successfully!
+    </div>
+  </div>
+
+  <!-- Modular script loading -->
+  <script type="module">
+    import { initPlanCreation } from '../js/runner-board/plan-creation.js';
+    import { getRunners, getCoaches } from '../js/runner-board/data-store.js';
+
+    // Wait until data-store is populated (you can refactor to make this robust)
+    const waitForData = async () => {
+      const delay = (ms) => new Promise(res => setTimeout(res, ms));
+      let tries = 10;
+      while ((getRunners().length === 0 || getCoaches().length === 0) && tries > 0) {
+        await delay(200);
+        tries--;
+      }
+
+      initPlanCreation({
+        runners: getRunners(),
+        coaches: getCoaches(),
+        onSubmit: (newPlan) => {
+          console.log('New Plan Submitted:', newPlan);
+          document.getElementById('confirmation').style.display = 'block';
+        }
+      });
+    };
+
+    waitForData();
+  </script>
+</body>
+</html>

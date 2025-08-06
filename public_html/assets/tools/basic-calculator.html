@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+    <link rel="stylesheet" href="../css/style.css"> <!-- Link to global styles -->
+    <link rel="stylesheet" href="../css/basic-calculator-style.css"> <!-- Link to individual calculator styles -->
+    <link rel="stylesheet" href="../css/footer.css"> <!-- Link to individual footer styles -->
+</head>
+<body>
+    <header>
+        <h2>Basic Calculator</h2>
+    </header>
+    <nav class="navbar">
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/calculators.html">Calculators</a></li>
+            <li><a href="/financial-tools.html">Financial Tools</a></li>
+            <li><a href="/date-tools.html">Date Tools</a></li>
+            <li><a href="/converters.html">Converters</a></li>
+            <li><a href="/health-tools.html">Health Tools</a></li>
+            <li><a href="/visa-tools.html">Visa Tools</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <div class="calculator">
+            <div class="calculator-display">
+                <input type="text" id="result" readonly>
+            </div>
+            <div class="calculator-buttons">
+                <button onclick="appendNumber('7')">7</button>
+                <button onclick="appendNumber('8')">8</button>
+                <button onclick="appendNumber('9')">9</button>
+                <button onclick="clearResult()">C</button>
+                <button onclick="appendNumber('4')">4</button>
+                <button onclick="appendNumber('5')">5</button>
+                <button onclick="appendNumber('6')">6</button>
+                <button onclick="appendOperator('+')">+</button>
+                <button onclick="appendNumber('1')">1</button>
+                <button onclick="appendNumber('2')">2</button>
+                <button onclick="appendNumber('3')">3</button>
+                <button onclick="appendOperator('-')">-</button>
+                <button onclick="appendNumber('0')">0</button>
+                <button onclick="appendOperator('*')">*</button>
+                <button onclick="appendOperator('/')">/</button>
+                <button onclick="calculate()">=</button>
+            </div>
+        </div>
+    </main>
+    <!-- Footer Container -->
+    <div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+    <script>
+        // Load Footer
+        fetch('/footer.html') // Update the path based on your file structure
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(html => {
+                const footerContainer = document.getElementById('footer-container');
+                if (footerContainer) {
+                    footerContainer.innerHTML = html;
+    
+                    // Dynamically set the year after footer loads
+                    const yearElement = document.getElementById("year");
+                    if (yearElement) {
+                        yearElement.textContent = new Date().getFullYear();
+                    } else {
+                        console.error("Element with id 'year' not found in dynamically loaded footer.");
+                    }
+                } else {
+                    console.error('Error: #footer-container element not found.');
+                }
+            })
+            .catch(err => console.error('Error loading footer:', err));
+    </script>
+    <script src="../js/basic-calculator.js"></script>
+</body>
+</html>

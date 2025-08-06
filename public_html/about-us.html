@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover tools.thekonese.com, the ultimate hub for free online tools and utilities. Learn about our vision and future plans.">
+    <meta name="keywords" content="About Us, Free Tools, Calculators, Online Utilities, Financial Tools, Health Tools">
+    <meta name="author" content="Tools.thekonese.com Team">
+    <title>About Us | tools.thekonese.com</title>
+    <link rel="stylesheet" href="assets/css/about-us.css"> <!-- Link to separate CSS file -->
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+    <div id="header-container"></div>
+  <script>
+      fetch('/assets/includes/header.html') // Adjust path based on your structure
+          .then(response => response.text())
+          .then(html => {
+              document.getElementById('header-container').innerHTML = html;
+          });
+  </script>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../calculators.html" class="active">Calculators</a></li>
+            <li><a href="../financial-tools.html">Financial Tools</a></li>
+            <li><a href="../date-tools.html">Date Tools</a></li>
+            <li><a href="../converters.html">Converters</a></li>
+            <li><a href="../health-tools.html">Health Tools</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="about-container">
+            <section>
+                <h2>Our Vision</h2>
+                <p>At tools.thekonese.com, we aim to simplify your digital experience by aggregating commonly used tools in one central hub. Many people search for simple tools scattered across the web—our goal is to bring them together and organize them into easy-to-navigate categories. These categories are designed to expand over time as we introduce new tools and utilities.</p>
+            </section>
+            
+            <section>
+                <h2>Our Tools</h2>
+                <p>We currently offer tools in the following categories:</p>
+                <ul>
+                    <li><strong>Calculators:</strong> Basic Calculator, BMI Calculator, and more.</li>
+                    <li><strong>Financial Tools:</strong> Mortgage Calculator, Loan Calculator, and other financial utilities.</li>
+                    <li><strong>Date Tools:</strong> Age Calculator, Date Difference Calculator, and more.</li>
+                    <li><strong>Converters:</strong> Length, Weight, Temperature conversions, and more.</li>
+                    <li><strong>Health Tools:</strong> Ideal Weight Calculator, and other health-focused calculators.</li>
+                </ul>
+                <p>In the future, we plan to introduce **AI Tools**, categorized by their utility, and expand our offerings to include region-specific calculators.</p>
+            </section>
+            
+            <section>
+                <h2>Our Journey</h2>
+                <p>tools.thekonese.com is built on a foundation of determination, curiosity, and technological advancements. As an automation tester with expertise in C# Selenium and Java Selenium, I have long dreamt of creating my own web application. Despite my initial attempts to build a web app independently, success was elusive until the advent of AI technologies.</p>
+                <p>Leveraging the power of AI today, I have been able to finally create this platform, with dynamic features that cater to the needs of a diverse audience. Every line of code has been carefully curated and tested to ensure usability and reliability.</p>
+            </section>
+            
+            <section>
+                <h2>Future Plans</h2>
+                <p>Looking ahead, tools.thekonese.com will focus on introducing more specialized tools, including:</p>
+                <ul>
+                    <li><strong>Loan Calculators for India:</strong> Addressing the needs of one of the largest markets in the world.</li>
+                    <li><strong>Tax Calculators:</strong> Simplifying tax computations for both India and the United States.</li>
+                    <li><strong>AI Tools:</strong> Curated collections of popular AI tools, categorized based on their utilities.</li>
+                </ul>
+                <p>Our dedication to innovation and user satisfaction drives us to continuously expand and refine our offerings.</p>
+            </section>
+            
+            <section>
+                <h2>Contact Us</h2>
+                <p>We welcome your feedback and suggestions. If you have questions or ideas, feel free to reach out:</p>
+                <ul>
+                    <li>Email: <a href="mailto:support@tools.thekonese.com">support@tools.thekonese.com</a></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <!-- Footer Container -->
+    <div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+    <!-- Load Footer Script -->
+<script src="/assets/js/footer.js" defer></script>
+</body>
+</html>

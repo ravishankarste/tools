@@ -1,0 +1,78 @@
+/* Global Settings */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ececec, #d4f3ff);
+    color: #333;
+  }
+  
+  /* Header Styling */
+  header {
+    text-align: center;
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+  header p {
+    margin: 5px 0 0;
+    font-size: 1rem;
+  }
+  
+  /* Main Content Container */
+  .terms-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Section Headings */
+  .terms-container h2 {
+    color: #007bff;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+  }
+  
+  /* Paragraphs, Lists, and Links */
+  .terms-container p,
+  .terms-container li {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+  .terms-container ul {
+    list-style: disc;
+    padding-left: 40px;
+  }
+  .terms-container a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .terms-container a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+  }
+  
+  /* Footer Styling */
+  footer {
+    text-align: center;
+    padding: 15px 20px;
+    background-color: #f1f1f1;
+    color: #333;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+  }
+  footer .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }  

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Face Analyzer Tool</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/face-recognition-style.css"/>
+  <link rel="stylesheet" href="../css/footer.css"/>
+</head>
+<body>
+
+  <header>
+    <h2>Face Analyzer Tool</h2>
+  </header>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/calculators.html">Calculators</a></li>
+      <li><a href="/financial-tools.html">Financial Tools</a></li>
+      <li><a href="/date-tools.html">Date Tools</a></li>
+      <li><a href="/converters.html">Converters</a></li>
+      <li><a href="/health-tools.html">Health Tools</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="tool-container">
+      <h2>Upload Your Photo</h2>
+      <div class="disclaimer">
+    <p><strong>Disclaimer:</strong> This tool is for fun and educational purposes only. It does not provide medically or scientifically validated assessments of beauty or facial structure.</p>
+    <p><strong>Note:</strong> Please upload a clear, front-facing photo with a neutral expression. Avoid tilted, blurry, or distorted images for accurate results.</p>
+    </div>
+    <div class="sample-images">
+  <h4>Sample Images</h4>
+  <div class="samples-grid">
+    <img src="/assets/images/male_straight_face_small.png" alt="Sample Face 1">
+    <img src="/assets/images/female_straight_face_small.png" alt="Sample Face 2">
+  </div>
+  <p><strong>🔒 Your Privacy, Protected:</strong> This app runs 100% on your device. Your photo never leaves your browser. Nothing is uploaded or saved anywhere — it’s as safe as editing a photo on your phone.</p>
+  </div>
+      <input type="file" id="imageUpload" accept="image/*">
+      <button id="analyzeButton" disabled>Analyze Face</button>
+      <div id="results" style="margin: 10px 0; font-weight: bold;"></div>
+      <canvas id="canvasOutput" style="margin-top: 20px; border: 1px solid #ccc;"></canvas>
+    </div>
+  </main>
+
+  <!-- ✅ Must load drawing_utils.js BEFORE face_mesh -->
+<!-- ✅ Correct Order - UNMINIFIED -->
+
+<!-- Local MediaPipe JS files (order matters) -->
+<!-- <script src="/assets/libs/mediapipe/drawing_utils.js"></script>
+<script src="/assets/libs/mediapipe/face_mesh.js"></script>
+<script src="/assets/libs/mediapipe/camera_utils.js"></script> -->
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+
+<!-- ✅ Your face-recognition script -->
+<script src="/assets/js/face-recognition.js" defer></script>
+
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+  <script>
+    fetch('/footer.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('footer-container').innerHTML = html;
+        const yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      })
+      .catch(err => console.error('Error loading footer:', err));
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa ILR Eligibility Calculator</title>
+    <link rel="stylesheet" href="../css/style.css"><!-- Link to global styles -->
+    <link rel="stylesheet" href="../css/ilr-calculator-style.css"> <!-- Link to visa ilr style styles -->
+    <link rel="stylesheet" href="../css/footer.css"> <!-- Link to individual footer styles -->
+</head>
+<body>
+
+    <header>
+        <h2>ILR Eligibility Calculator</h2>
+    </header>
+    <nav class="navbar">
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/calculators.html">Calculators</a></li>
+            <li><a href="/financial-tools.html">Financial Tools</a></li>
+            <li><a href="/date-tools.html">Date Tools</a></li>
+            <li><a href="/converters.html">Converters</a></li>
+            <li><a href="/health-tools.html">Health Tools</a></li>
+            <li><a href="/visa-tools.html">Visa Tools</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="calculator">
+            <h2>Check Your ILR Application Date</h2>
+
+            <label for="visaDate">Visa Issue Date:</label>
+            <input type="date" id="visaDate" class="input">
+
+            <label for="visaType">Visa Type:</label>
+            <select id="visaType" class="input">
+                <option value="skilled_worker">Skilled Worker (5 Years)</option>
+                <option value="spouse">Spouse/Partner (5 Years)</option>
+                <option value="long_residency">Long Residency (10 Years)</option>
+                <option value="investor">Investor Visa (5 Years)</option>
+            </select>
+
+            <button onclick="calculateILR()" class="input">Calculate ILR Date</button>
+
+            <div class="result-box" id="result">
+                Your ILR eligibility date will appear here.
+            </div>
+
+            <p class="disclaimer">
+                ⚠️ This tool provides general guidance based on standard visa rules. Always check the official UK Visa website for accurate and updated information.  
+                <a href="https://www.gov.uk/indefinite-leave-to-remain" target="_blank">Visit UK Visa Website</a>
+            </p>
+        </div>
+    </main>
+
+<script src="../js/ilr-eligibility-calculator.js"></script> <!-- Visa-specific logic -->
+
+<!-- Footer Container -->
+<div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+<script>
+    // Load Footer
+    fetch('/footer.html') // Update the path based on your file structure
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.text();
+        })
+        .then(html => {
+            const footerContainer = document.getElementById('footer-container');
+            if (footerContainer) {
+                footerContainer.innerHTML = html;
+
+                // Dynamically set the year after footer loads
+                const yearElement = document.getElementById("year");
+                if (yearElement) {
+                    yearElement.textContent = new Date().getFullYear();
+                } else {
+                    console.error("Element with id 'year' not found in dynamically loaded footer.");
+                }
+            } else {
+                console.error('Error: #footer-container element not found.');
+            }
+        })
+        .catch(err => console.error('Error loading footer:', err));
+</script>
+
+</body>
+</html>

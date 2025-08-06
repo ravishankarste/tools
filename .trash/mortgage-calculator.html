@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Calculator</title>
+    <link rel="stylesheet" href="../css/style.css"> <!-- Link to main stylesheet -->
+    <link rel="stylesheet" href="../css/mortgage-calculator-style.css"> <!-- Link to individual calculator styles -->
+    <link rel="stylesheet" href="../css/footer.css"> <!-- Link to individual footer styles -->
+</head>
+<body>
+    <header>
+        <h1>Mortgage Calculator</h1>
+    </header>
+    <nav class="navbar">
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/calculators.html">Calculators</a></li>
+            <li><a href="/financial-tools.html" class="active">Financial Tools</a></li>
+            <li><a href="/date-tools.html">Date Tools</a></li>
+            <li><a href="/converters.html">Converters</a></li>
+            <li><a href="/health-tools.html">Health Tools</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="calculator">
+            <label for="purchase-price" class="label">Enter Purchase Price (£):</label>
+            <input type="number" id="purchase-price" class="input" placeholder="e.g., 300000">
+
+            <label for="deposit" class="label">Enter Deposit:</label>
+            <input type="number" id="deposit" class="input" placeholder="e.g., 10">
+            <label for="deposit-type" class="label">Deposit Type:</label>
+            <select id="deposit-type" class="input">
+                <option value="flat">Flat Amount (£)</option>
+                <option value="percentage">Percentage (%)</option>
+            </select>
+
+            <label for="loan-term" class="label">Select Loan Term (years):</label>
+            <select id="loan-term" class="input">
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+                <option value="25">25</option>
+                <option value="30">30</option>
+            </select>
+
+            <label for="interest-rate" class="label">Enter Interest Rate (APR %):</label>
+            <input type="number" id="interest-rate" class="input" placeholder="e.g., 3.5">
+
+            <button onclick="calculateMortgage()">Calculate</button>
+            <div id="mortgage-result" class="result-box"></div>
+        </div>
+
+        <div class="amortization-container">
+            <h2>Amortization Schedule</h2>
+            <table id="amortization-table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Principal (£)</th>
+                        <th>Interest (£)</th>
+                        <th>Balance (£)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Table rows will be generated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <!-- Footer Container -->
+    <div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+    <script>
+        // Load Footer
+        fetch('/footer.html') // Update the path based on your file structure
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(html => {
+                const footerContainer = document.getElementById('footer-container');
+                if (footerContainer) {
+                    footerContainer.innerHTML = html;
+    
+                    // Dynamically set the year after footer loads
+                    const yearElement = document.getElementById("year");
+                    if (yearElement) {
+                        yearElement.textContent = new Date().getFullYear();
+                    } else {
+                        console.error("Element with id 'year' not found in dynamically loaded footer.");
+                    }
+                } else {
+                    console.error('Error: #footer-container element not found.');
+                }
+            })
+            .catch(err => console.error('Error loading footer:', err));
+    </script>
+    <script src="../js/mortgage-calculator.js"></script>
+</body>
+</html>

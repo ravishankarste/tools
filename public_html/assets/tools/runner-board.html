@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RunnerBoard - Training Plans & Feedback</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/runner-board.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  </head>
+<body>
+      <header>
+        <h1>Runners Board</h1>
+    </header>
+  <nav class="navbar">
+    <ul>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/calculators.html">Calculators</a></li>
+      <li><a href="/financial-tools.html">Financial Tools</a></li>
+      <li><a href="/health-tools.html" class="active">Health Tools</a></li>
+      <li><a href="/date-tools.html">Date Tools</a></li>
+      <li><a href="/converters.html">Converters</a></li>
+    </ul>
+  </nav>
+
+  <main class="runnerboard-main">
+    <h1>RunnerBoard</h1>
+  
+    <!-- Create Plan button -->
+  <button id="create-plan-btn" style="margin-bottom: 1rem;">Create New Training Plan</button>
+
+    <!-- Role Selector -->
+    <section class="role-selector">
+      <label for="user-role">View as:</label>
+      <select id="user-role" aria-label="Select user role">
+        <option value="runner">Runner</option>
+        <option value="coach">Coach</option>
+      </select>
+
+      <label for="user-select" id="user-label">Select Runner:</label>
+      <select id="user-select" aria-label="Select user identity">
+        <!-- Dynamically populated -->
+      </select>
+    </section>
+
+    <!-- Plans & Feedback Container -->
+    <section id="plans-container" aria-live="polite">
+      <!-- Populated dynamically by runnerboard.js -->
+      <p>Loading training plans...</p>
+    </section>
+
+    <!-- Optional: Feedback Form -->
+    <section id="feedback-section" hidden>
+      <h2>Submit Feedback</h2>
+      <form id="feedback-form">
+        <label for="feedback-text">Your feedback:</label><br />
+        <textarea id="feedback-text" name="feedback" rows="4" required></textarea><br />
+        <button type="submit">Submit</button>
+      </form>
+      <div id="feedback-message" role="alert" aria-live="assertive"></div>
+    </section>
+
+<!-- Plan Creation Section -->
+<section id="plan-creation" hidden>
+  <h2>Create New Plan</h2>
+  <form id="plan-form">
+    <label>
+      Runner:
+      <select id="plan-runner" required></select>
+    </label>
+
+    <label>
+      Coach:
+      <select id="plan-coach" required></select>
+    </label>
+
+    <label>
+      Week:
+      <input type="number" id="plan-week" min="1" required />
+    </label>
+
+    <label>
+      Day:
+      <select id="plan-day" required>
+        <option value="">Select Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+      </select>
+    </label>
+
+    <label>
+      Activity:
+      <input type="text" id="plan-activity" required />
+    </label>
+
+    <label>
+      Notes:
+      <input type="text" id="plan-notes" />
+    </label>
+
+    <label>
+      Status:
+      <select id="plan-status">
+        <option value="">Select Status</option>
+        <option>Planned</option>
+        <option>Active</option>
+        <option>Completed</option>
+        <option>Injured</option>
+        <option>Recovering</option>
+      </select>
+    </label>
+
+    <button type="submit">Create Plan</button>
+  </form>
+
+  <div id="plan-create-feedback" style="margin-top: 10px;"></div>
+  <script>
+    document.getElementById('create-plan-btn').addEventListener('click', () => {
+      window.location.href = 'plan-creation.html';  // adjust path if needed
+    });
+  </script>
+</section>
+
+  </main>
+<!-- Footer Container -->
+<div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+<script>
+    // Load Footer
+    fetch('/footer.html') // Update the path based on your file structure
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.text();
+        })
+        .then(html => {
+            const footerContainer = document.getElementById('footer-container');
+            if (footerContainer) {
+                footerContainer.innerHTML = html;
+
+                // Dynamically set the year after footer loads
+                const yearElement = document.getElementById("year");
+                if (yearElement) {
+                    yearElement.textContent = new Date().getFullYear();
+                } else {
+                    console.error("Element with id 'year' not found in dynamically loaded footer.");
+                }
+            } else {
+                console.error('Error: #footer-container element not found.');
+            }
+        })
+        .catch(err => console.error('Error loading footer:', err));
+</script> 
+
+<!-- Load runner board logic -->
+<script type="module" src="../js/runner-board/runner-board.js"></script>
+
+<!-- Plan creation logic -->
+<script type="module">
+  import { initPlanCreation } from '../js/runner-board/plan-creation.js';
+  import { getRunners, getCoaches } from '../js/runner-board/data-store.js';
+
+  const runners = getRunners();
+  const coaches = getCoaches();
+
+  initPlanCreation({
+    runners,
+    coaches,
+    onSubmit: (newPlan) => {
+      console.log('New Plan:', newPlan);
+      // TODO: Push to Google Sheet
+    }
+  });
+</script>
+
+</body>
+</html>

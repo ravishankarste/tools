@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Payment Calculator</title>
+    <link rel="stylesheet" href="../css/style.css"> <!-- Link to main stylesheet -->
+    <link rel="stylesheet" href="../css/loan-calculator-style.css"> <!-- Link to individual calculator styles -->
+    <link rel="stylesheet" href="../css/footer.css"> <!-- Link to individual footer styles -->
+</head>
+<body>
+    <header>
+        <h1>Loan Payment Calculator</h1>
+        <p>Calculate your monthly loan payments instantly.</p>
+    </header>
+    <nav class="navbar">
+        <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/calculators.html">Calculators</a></li>
+            <li><a href="/financial-tools.html" class="active">Financial Tools</a></li>
+            <li><a href="/date-tools.html">Date Tools</a></li>
+            <li><a href="/converters.html">Converters</a></li>
+            <li><a href="/health-tools.html">Health Tools</a></li>
+            <li><a href="/visa-tools.html">Visa Tools</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="calculator">
+            <label for="amount" class="label">Loan Amount (£):</label>
+            <input type="number" id="amount" class="input" placeholder="Enter loan amount">
+            
+            <label for="interest" class="label">Annual Interest Rate (%):</label>
+            <input type="number" id="interest" class="input" placeholder="Enter interest rate">
+            
+            <label for="years" class="label">Loan Term (Years):</label>
+            <input type="number" id="years" class="input" placeholder="Enter number of years">
+            
+            <button id="calculate">Calculate Payment</button>
+            
+            <div class="result-box">
+                <p>Monthly Payment: <span id="payment">£0.00</span></p>
+            </div>
+        </div>
+    </main>
+<!-- Footer Container -->
+<div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+<script>
+    // Load Footer
+    fetch('/footer.html') // Update the path based on your file structure
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.text();
+        })
+        .then(html => {
+            const footerContainer = document.getElementById('footer-container');
+            if (footerContainer) {
+                footerContainer.innerHTML = html;
+
+                // Dynamically set the year after footer loads
+                const yearElement = document.getElementById("year");
+                if (yearElement) {
+                    yearElement.textContent = new Date().getFullYear();
+                } else {
+                    console.error("Element with id 'year' not found in dynamically loaded footer.");
+                }
+            } else {
+                console.error('Error: #footer-container element not found.');
+            }
+        })
+        .catch(err => console.error('Error loading footer:', err));
+</script>
+<script src="../js/loan-calculator.js"></script>
+</body>
+</html>

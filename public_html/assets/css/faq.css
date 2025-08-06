@@ -1,0 +1,67 @@
+/* FAQ CSS for tools.thekonese.com */
+
+/* Global Settings */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ececec, #d4f3ff);
+    color: #333;
+  }
+  
+  /* Header Styling */
+  header {
+    text-align: center;
+    background-color: #007bff;
+    color: white;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+  
+  /* Main Container */
+  main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+  
+  /* FAQ Container styled similarly to the Terms container */
+  .faq-container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+  }
+  
+  /* FAQ Item Styling */
+  .faq-item {
+    margin-bottom: 20px;
+  }
+  .faq-item h2 {
+    color: #007bff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+  .faq-item p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+  
+  /* Footer Styling – Same as on other pages */
+  footer {
+    text-align: center;
+    padding: 15px 20px;
+    background-color: #f1f1f1;
+    color: #333;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+  }
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }  

@@ -1,0 +1,53 @@
+ 
+  /* ------------------------- */
+  /* Header Styling            */
+  /* ------------------------- */
+  
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+  
+  header p {
+    margin-top: 5px;
+    font-size: 1rem;
+  }
+  
+  /* ------------------------- */
+  /* Main Content Styling      */
+  /* ------------------------- */
+  main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+  
+  .contact-container {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .contact-container h2 {
+    color: #007bff;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+  
+  .contact-container p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+  
+  .contact-container a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .contact-container a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+  }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | tools.thekonese.com</title>
+  <meta name="description" content="Contact tools.thekonese.com for any questions, suggestions, or feedback.">
+  <link rel="stylesheet" href="assets/css/contact.css"> <!-- Link to your CSS file for styling the contact page -->
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <div id="header-container"></div>
+  <script>
+      fetch('/assets/includes/header.html') // Adjust path based on your structure
+          .then(response => response.text())
+          .then(html => {
+              document.getElementById('header-container').innerHTML = html;
+          });
+  </script>
+  <nav class="navbar">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="calculators.html">Calculators</a></li>
+        <li><a href="financial-tools.html">Financial Tools</a></li>
+        <li><a href="date-tools.html">Date Tools</a></li>
+        <li><a href="converters.html" class="active">Converters</a></li>
+        <li><a href="health-tools.html">Health Tools</a></li>
+        <li><a href="visa-tools.html">Visa Tools</a></li>
+    </ul>
+</nav>
+  
+  <main>
+    <div class="contact-container">
+      <section>
+        <h2>Get in Touch</h2>
+        <p>
+          If you have any questions, suggestions, or inquiries, please feel free to email us at 
+          <a href="mailto:support@tools.thekonese.com">support@tools.thekonese.com</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+  
+        <!-- Footer Container -->
+        <div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+        <!-- Load Footer Script -->
+    <script src="/assets/js/footer.js" defer></script>
+</body>
+</html>

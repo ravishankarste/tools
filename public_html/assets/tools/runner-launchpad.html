@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runner Launchpad</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/runner-launchpad.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+</head>
+<body>
+  <!-- 🌟 Header -->
+  <header>
+    <div class="header-content">
+      <h1>Runner Launchpad</h1>
+      <p>Your personal space for training, reflection, and growth</p>
+    </div>
+  </header>
+
+  <!-- 🧭 Navigation Bar -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/calculators.html">Calculators</a></li>
+      <li><a href="/financial-tools.html">Financial Tools</a></li>
+      <li><a href="/date-tools.html">Date Tools</a></li>
+      <li><a href="/converters.html">Converters</a></li>
+      <li><a href="/health-tools.html" class="active">Health Tools</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="dashboard">
+
+      <!-- 1️⃣ Tiny Action Cards: Quick Access -->
+      <section class="card-section tiny">
+        <div class="card card-tiny" id="racePrepCard">🏁 Race Prep</div>
+        <div class="card card-tiny" id="nearbyEventsCard">📍 Nearby Events</div>
+        <a href="https://tools.thekonese.com" class="card card-tiny" id="toolsCard" target="_blank" rel="noopener">🧰 Tools</a>
+      </section>
+
+      <!-- 2️⃣ Big Dashboard Cards: Feature Overviews -->
+      <section class="card-section big">
+        <div class="card card-big">📊 Strava Summary</div>
+        <div class="card card-big">🏃‍♂️ Tempo Tracker</div>
+        <div class="card card-big" id="watersideHalfCard">📅 Waterside Half</div>
+        <div class="card card-big">🏁 Parkrun Insights</div>
+      </section>
+
+      <!-- 3️⃣ Goal Section: Choose a Training Path -->
+      <section class="card-section goal">
+        <h2>🎯 Choose Your Goal</h2>
+        <div class="card-grid">
+          <div class="card card-medium">Couch to 5K</div>
+          <div class="card card-medium">Sub-2 Half</div>
+          <div class="card card-medium">Marathon Mode</div>
+        </div>
+      </section>
+
+      <!-- 4️⃣ Discover Picks: Smart Suggestions -->
+      <section class="card-section discover">
+        <h2>🧭 Discover Picks</h2>
+        <div class="scroll-row">
+          <div class="card card-scroll">👟 Shoe Tracker</div>
+          <div class="card card-scroll">🌧️ Weather Planner</div>
+          <div class="card card-scroll">🧠 Recovery Boost</div>
+        </div>
+      </section>
+
+      <!-- 5️⃣ Upcoming Tools: Coming Soon Features -->
+      <section class="card-section upcoming">
+        <h2>📌 Upcoming for You</h2>
+        <div class="card-grid">
+          <div class="card card-medium">📈 Training Zone</div>
+          <div class="card card-medium">⏱️ Pace Bands</div>
+          <div class="card card-medium">🍝 Carb Load</div>
+        </div>
+      </section>
+
+      <!-- 🏁 Race Countdown Picker -->
+      <section id="raceCountdownSection" class="card-section race-countdown">
+        <h2>🏁 Your Race Countdown</h2>
+        <label for="raceDateInput">Select race day:</label>
+        <input type="date" id="raceDateInput" />
+        <p id="raceCountdown">No race selected yet 🏃‍♀️</p>
+      </section>
+      
+      <section id="nextRaceCard" class="card-section race-countdown">
+        <h2>🎯 My Next Race</h2>
+        <label for="raceSelect">Choose a race:</label>
+        <select id="raceSelect">
+          <option value="">-- Select --</option>
+          <option value="2025-09-07">Waterside Half Marathon – Sep 7, 2025</option>
+          <option value="2025-08-03">Derry 10K – Aug 3, 2025</option>
+          <option value="2025-07-26">Parkrun – Jul 26, 2025</option>
+        </select>
+      </section>
+
+      <!-- 📓 Run Logging Form -->
+      <section class="card-section">
+        <h2>📓 Log a Run</h2>
+        <form id="runForm" class="run-log-form">
+          <label for="distanceInput">Distance:</label>
+          <input type="number" step="0.01" id="distanceInput" required />
+
+          <label for="unitSelect">Unit:</label>
+          <select id="unitSelect">
+            <option value="km">Kilometers</option>
+            <option value="mi">Miles</option>
+          </select>
+
+          <label for="duration">Duration (minutes):</label>
+          <input type="number" id="duration" required />
+
+          <label for="note">Notes (optional):</label>
+          <input type="text" id="note" placeholder="Optional note..." />
+
+          <button type="submit">Log Run</button>
+          <p id="runMessage"></p>
+        </form>
+      </section>
+
+      <!-- 📋 Recently Logged Runs -->
+      <section id="recentRunsSection" class="card-section">
+        <h2>📋 Recent Runs</h2>
+        <ul id="recentRunsList" class="recent-run-list">
+          <li>Loading recent runs...</li>
+        </ul>
+      </section>
+
+      <!-- 📍 Static Event Highlights -->
+      <section id="nearbyEventsSection" class="card-section">
+        <h2>📍 Local Races Around Derry</h2>
+        <ul class="event-items">
+          <li>🟢 Foyle Valley 5K – July 12</li>
+          <li>🔵 Derry Parkrun – Every Saturday 9AM</li>
+          <li>🟠 Waterside Half Marathon – Sep 7</li>
+        </ul>
+      </section>
+
+      <!-- 📅 Waterside Race Checklist -->
+      <section id="watersideSection" class="card-section waterside-details hidden">
+        <h2>📅 Waterside Half Marathon</h2>
+        <p id="watersideCountdown">Loading countdown...</p>
+        <ul class="checklist">
+          <li>✅ Long run base: 10–14km</li>
+          <li>✅ Book race entry</li>
+          <li>⏳ Add taper week plan</li>
+          <li>🎒 Sort kit: shoes, belt, gels</li>
+        </ul>
+      </section>
+
+      <!-- 🗓️ Waterside Race Week Plan -->
+      <section id="watersidePlan" class="card-section waterside-week hidden">
+        <h3>🗓️ Race Week Prep</h3>
+        <ul class="race-week-list">
+          <li><strong>Monday:</strong> Final 4–6K jog + stretch</li>
+          <li><strong>Tuesday:</strong> Rest + carb-loading starts 🍝</li>
+          <li><strong>Wednesday:</strong> Short tempo or strides + hydrate</li>
+          <li><strong>Thursday:</strong> Rest or shakeout + gear check 👟</li>
+          <li><strong>Friday:</strong> Light jog, early dinner, early bed 💤</li>
+          <li><strong>Saturday:</strong> REST. Trust the taper.</li>
+          <li><strong>Sunday:</strong> 🏁 RACE DAY – go own it!</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 📦 Runner Launchpad JavaScript -->
+  <script type="module" src="/assets/js/runner-launchpad.js"></script>
+
+  <!-- 🔻 Footer Container -->
+  <div id="footer-container"></div>
+
+  <!-- 🔧 Load Footer Dynamically -->
+  <script>
+    fetch('/footer.html')
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        return response.clone().text();
+      })
+      .then(html => {
+        const footerContainer = document.getElementById('footer-container');
+        if (footerContainer) {
+          footerContainer.innerHTML = html;
+          const yearElement = document.getElementById("year");
+          if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+          } else {
+            console.error("Element with id 'year' not found in dynamically loaded footer.");
+          }
+        } else {
+          console.error('Error: #footer-container element not found.');
+        }
+      })
+      .catch(err => console.error('Error loading footer:', err));
+  </script>
+</body>
+</html>

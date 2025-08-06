@@ -1,0 +1,85 @@
+/* Blue Header Style */
+header {
+    text-align: center;
+    background-color: #007bff; /* Blue background */
+    color: white; /* White text */
+    padding: 20px;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+}
+
+/* Calculator Container */
+.calculator {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+}
+
+/* Label Styling */
+.label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Input Styling */
+.input {
+    width: 100%;
+    height: 40px;
+    margin: 10px 0;
+    font-size: 1rem;
+    text-align: left;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: #f8f8f8;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for input */
+}
+
+/* Button Styling */
+button {
+    height: 50px;
+    font-size: 1.2rem;
+    color: #333;
+    background-color: #007bff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #0056b3; /* Darker blue for hover effect */
+}
+
+button:active {
+    background-color: #003d80; /* Even darker blue for active state */
+}
+
+/* Result Box Styling */
+.result-box {
+    font-size: 1.2rem;
+    margin-top: 15px;
+    color: #333;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+/* General Styles for Accessibility */
+body {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ececec, #d4f3ff); /* Gradient background */
+}

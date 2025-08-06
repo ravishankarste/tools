@@ -1,0 +1,81 @@
+/* Privacy Policy Page Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ececec, #d4f3ff);
+    color: #333;
+}
+
+header {
+    text-align: center;
+    background-color: #007bff; /* Blue header background */
+    color: white; /* White text for the header */
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add depth */
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1rem;
+}
+
+/* Privacy Policy Container */
+.privacy-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white; /* Clean white background for readability */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    font-size: 1rem;
+    line-height: 1.6; /* Comfortable line spacing */
+    color: #333; /* Main text color */
+}
+
+.privacy-container h2 {
+    color: #007bff; /* Blue headers for section titles */
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.privacy-container h3 {
+    color: #0056b3; /* Slightly darker blue for subsection titles */
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.privacy-container p, .privacy-container li {
+    color: #555; /* Subtle text color for paragraphs */
+    font-size: 1rem;
+    margin-bottom: 10px; /* Space between paragraphs */
+}
+
+.privacy-container ul {
+    padding-left: 20px; /* Indent bullet points */
+}
+
+.privacy-container a {
+    color: #007bff; /* Blue links */
+    text-decoration: none; /* Remove underline by default */
+    transition: color 0.3s ease; /* Smooth transition for hover effects */
+}
+
+.privacy-container a:hover {
+    color: #0056b3; /* Darker blue for hover state */
+    text-decoration: underline; /* Add underline on hover */
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    padding: 15px 20px;
+    background-color: #f1f1f1; /* Light grey background */
+    color: #333; /* Text color */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    font-size: 0.9rem; /* Compact footer text size */
+}

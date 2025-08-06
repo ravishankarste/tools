@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning Path Generator</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/tools/learn-path/static/css/learn-path.css" />
+</head>
+<body>
+  <header class="page-title">
+    <h1>Personalized Learning Path</h1>
+  </header>
+
+  <main>
+  <div class="container">
+    <input type="text" id="topicInput" placeholder="Enter a topic like 'Python' or 'Web Development'" />
+    <button onclick="generatePath()">Create Path</button>
+
+    <ol id="resultsList"></ol>
+  </div>
+  </main>
+
+  <script src="/assets/tools/learn-path/static/js/script.js"></script>
+</body>
+</html>

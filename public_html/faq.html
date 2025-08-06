@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions | tools.thekonese.com</title>
+  <meta name="description" content="Frequently Asked Questions for tools.thekonese.com. Find answers about linking, suggestions, API, advertising, and data deletion.">
+  <meta name="keywords" content="FAQ, Frequently Asked Questions, tools, free calculators">
+  <link rel="stylesheet" href="assets/css/style.css"> <!-- Linking the global styles -->
+  <!-- Linking the dedicated CSS file for Terms and Conditions -->
+  <link rel="stylesheet" href="assets/css/faq.css"> <!-- Dedicated FAQ styles -->
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <div id="header-container"></div>
+  <script>
+      fetch('/assets/includes/header.html') // Adjust path based on your structure
+          .then(response => response.text())
+          .then(html => {
+              document.getElementById('header-container').innerHTML = html;
+          });
+  </script>
+  <nav class="navbar">
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../calculators.html" class="active">Calculators</a></li>
+        <li><a href="../financial-tools.html">Financial Tools</a></li>
+        <li><a href="../date-tools.html">Date Tools</a></li>
+        <li><a href="../converters.html">Converters</a></li>
+        <li><a href="../health-tools.html">Health Tools</a></li>
+        <li><a href="../visa-tools.html">Visa Tools</a></li>
+    </ul>
+</nav>
+  <main>
+    <div class="faq-container">
+      <section class="faq-item">
+        <h2>Q: Can I link from my website to a tool on tools.thekonese.com?</h2>
+        <p>A: Yes, please feel free to link to any page on tools.thekonese.com.</p>
+      </section>
+      
+      <section class="faq-item">
+        <h2>Q: How should I send suggestions or report problems?</h2>
+        <p>A: We appreciate and welcome any suggestions and bug reports. Please contact us via our Contact page. If your feedback involves a specific tool, include its URL and any parameters you used.</p>
+      </section>
+      
+      <section class="faq-item">
+        <h2>Q: Do you have an API for the tools?</h2>
+        <p>A: Currently, we do not have an API available.</p>
+      </section>
+      
+      <section class="faq-item">
+        <h2>Q: How can I advertise on tools.thekonese.com?</h2>
+        <p>A: We recommend using Google AdWords managed placements. Please note that inquiries regarding advertisement optimization, header bidding, or similar are not processed.</p>
+      </section>
+      
+      <section class="faq-item">
+        <h2>Q: How do I delete my data from tools.thekonese.com?</h2>
+        <p>A: Registered users have an option to delete their registration information and saved data via their account page. Alternatively, you can request deletion through our Contact page, and we will process it within two business days after verification.</p>
+      </section>
+    </div>
+  </main>
+  <!-- Footer Container -->
+  <div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+  <!-- Load Footer Script -->
+<script src="/assets/js/footer.js" defer></script>
+</body>
+</html>

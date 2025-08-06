@@ -1,0 +1,78 @@
+/* About Us Page Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ececec, #d4f3ff); /* Subtle gradient */
+    color: #333;
+}
+
+header {
+    text-align: center;
+    background-color: #007bff; /* Blue header background */
+    color: white;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add depth */
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+}
+
+/* About Us Content Container */
+.about-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.about-container h2 {
+    color: #007bff; /* Blue section titles */
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.about-container ul {
+    padding-left: 20px; /* Indent bullet points */
+    margin-bottom: 20px;
+}
+
+.about-container ul li {
+    margin-bottom: 10px;
+}
+
+.about-container p {
+    color: #555; /* Subtle text color */
+    margin-bottom: 20px;
+}
+
+.about-container a {
+    color: #007bff; /* Blue links */
+    text-decoration: none; /* No underline initially */
+    transition: color 0.3s ease; /* Smooth transition */
+}
+
+.about-container a:hover {
+    color: #0056b3; /* Darker blue */
+    text-decoration: underline; /* Add underline on hover */
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    padding: 15px 20px;
+    background-color: #f1f1f1; /* Light grey */
+    color: #333;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+}

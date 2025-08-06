@@ -1,0 +1,154 @@
+/* RunnerBoard Container */
+.runnerboard-main {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Headings */
+.runnerboard-main h1,
+.runnerboard-main h2 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+/* Role Selector Section */
+.role-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.role-selector label {
+    font-weight: bold;
+    color: #333;
+    align-self: center;
+}
+
+.role-selector select {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    cursor: pointer;
+    min-width: 180px;
+}
+
+/* Plans Table */
+.plans-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.plans-table th,
+.plans-table td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+.plans-table th {
+    background-color: #007bff;
+    color: white;
+}
+
+.plans-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Feedback Form */
+#feedback-section {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#feedback-section h2 {
+    margin-top: 0;
+    color: #007bff;
+}
+
+#feedback-form textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    resize: vertical;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+#feedback-form button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.2rem;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#feedback-form button:hover {
+    background-color: #0056b3;
+}
+
+#feedback-message {
+    margin-top: 10px;
+    font-weight: bold;
+    color: green;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .role-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .role-selector select,
+    #feedback-form button {
+        width: 100%;
+    }
+}
+
+.text-muted {
+    color: #888;
+  }
+  .italic {
+    font-style: italic;
+  }
+  .plans-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .plans-table th {
+    background-color: #1976d2;
+    color: white;
+    padding: 8px;
+    text-align: left;
+  }
+  .plans-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  .plans-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }

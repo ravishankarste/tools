@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover health utilities like BMI Calculator and Calorie Burn Calculator to track your wellness goals.">
+    <meta name="keywords" content="Health Tools, BMI Calculator, Calorie Burn Calculator, Wellness Tools">
+    <meta name="author" content="Your Name">
+    <title>Health Tools</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+    <div id="header-container"></div>
+  <script>
+      fetch('/assets/includes/header.html') // Adjust path based on your structure
+          .then(response => response.text())
+          .then(html => {
+              document.getElementById('header-container').innerHTML = html;
+          });
+  </script>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ai-tools.html">AI Tools</a></li>
+            <li><a href="calculators.html">Calculators</a></li>
+            <li><a href="financial-tools.html">Financial Tools</a></li>
+            <li><a href="date-tools.html">Date Tools</a></li>
+            <li><a href="converters.html">Converters</a></li>
+            <li><a href="health-tools.html" class="active">Health Tools</a></li>
+            <li><a href="visa-tools.html">Visa Tools</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="card-container">
+            <div class="card" onclick="window.location.href='assets/tools/bmi-calculator.html'">
+                <h2>BMI Calculator</h2>
+                <p>Calculate your Body Mass Index based on weight and height.</p>
+            </div>
+            <div class="card" onclick="window.location.href='assets/tools/calorie-burn-calculator.html'">
+                <h2>Calorie Burn Calculator</h2>
+                <p>Estimate calories burned during various physical activities.</p>
+            </div>
+            <div class="card" onclick="window.location.href='assets/tools/face-recognition.html'">
+                <!-- <img src="assets/images/face-recognition-icon.png" alt="Face Recognition Tool" class="card-icon"> -->
+                <h2>Face Beauty Recognition</h2>
+                <p>Analyze facial symmetry, golden ratio, and more!</p>                
+            </div>
+            <div class="card" onclick="window.location.href='assets/tools/runner-board.html'">
+                <h2>RunnerBoard</h2>
+                <p>View and manage runners’ training plans and feedback.</p>
+            </div>
+            <div class="card" onclick="window.location.href='assets/tools/runner-launchpad.html'">
+                <h2>Runner Launchpad</h2>
+                <p>View and manage runners’ training plans and feedback.</p>
+            </div>
+        </div>
+    </main>
+    <!-- Footer Container -->
+    <div id="footer-container"></div> <!-- Add this to make the footer script functional -->
+
+    <!-- Load Footer Script -->
+<script src="/assets/js/footer.js" defer></script>
+</body>
+</html>
